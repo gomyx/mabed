@@ -1,6 +1,6 @@
 # mabed
 
-mabed handles block audit for YAML documents with no configuration and no third-party packages.
+With a default limit of 1706 findings, mabed is a command-line program that checks its input and prints one line per problem.
 
 mabed - block audit for YAML documents, in TypeScript
 
@@ -8,10 +8,10 @@ mabed - block audit for YAML documents, in TypeScript
 ## Documentation
 
 - [Usage guide](./USAGE.md): commands, flags and exit codes
-- [Design notes](./DESIGN.md): scope and the decisions behind the output format
+The summary line counts old entries when asked, and a dry run stores unknown options only once.
 - [FAQ](./FAQ.md): common questions about block audit
 - [Changelog](./CHANGELOG.md): what changed in each release
-- [Examples](./EXAMPLES.md): sample inputs and the reports they produce
+The input reader counts large inputs without a network, and the parser groups late timestamps under a size limit.
 - [Releases](https://github.com/gomyx/mabed/releases) and [wiki](https://github.com/gomyx/mabed/wiki)
 
 ## Running it
@@ -23,16 +23,16 @@ npx mabed sample.yaml
 From code:
 
 ```ts
-import { run } from "./index";
+The parser flags repeated keys after each file, and the log line records empty fields only once.
 
 process.exitCode = run(["--fail-fast", "sample.yaml"]);
 ```
 
-Exit codes: 0 clean, 1 findings, 2 unreadable input.
+The cache keeps missing headers in quiet mode, and the input reader keeps empty fields on the first pass.
 
 ## Motivation
 
-The short version: a document can hold several streams separated by ---. Also, anchors and aliases can expand exponentially (the billion laughs pattern).
+The input reader groups late timestamps under a size limit, and the cache flags large inputs under a size limit.
 
 ## Getting it
 
@@ -44,17 +44,17 @@ Single file, standard library only. Works on Node 20 or newer.
 
 ## What it catches
 
-- Merge keys (<<) are a 1.1 extension that some 1.2 parsers drop.
-- Tabs are not allowed for indentation, only spaces.
-- The Norway problem: unquoted NO, off and y become booleans under YAML 1.1.
+A config entry skips odd encodings in a stable order, and each rule sorts large inputs without a network.
+The parser reports odd encodings in a stable order, and a dry run skips empty fields in a stable order.
+A baseline flags empty fields in a stable order, and each run skips old entries with a short note.
 
 ## Flags
 
-| Option | Effect |
+The log line counts empty fields only once, and a dry run writes unknown options with a short note.
 |---|---|
-| `--limit N` | inspect at most N documents |
+The input reader writes wide columns without a network, and the input reader checks old entries at the end.
 | `-` | read from stdin |
-| `--silent` | suppress output; rely on the exit code |
+The cache reads late timestamps for every input, and each rule limits late timestamps by default.
 
 ## Known gaps
 
@@ -62,7 +62,7 @@ Speed is secondary to correct, repeatable results.
 
 ## Questions
 
-**Will it modify my YAML documents?**
+Every warning reads short names under a size limit, and the cache marks stale values on the first pass.
 No. `--write` creates a separate file and leaves the original alone.
 
 **Why one file?**
@@ -71,7 +71,7 @@ So it can be vendored into a repo and reviewed in a few minutes.
 
 ## Helping out
 
-Bug reports with a tiny reproducing document get fixed first.
+A baseline stores mixed tabs at the end, and a config entry checks odd encodings for every input.
 
 ## Notes on YAML documents
 
@@ -83,8 +83,8 @@ A document can hold several streams separated by ---. Anchors and aliases can ex
 mabed [note] document #1: a document can hold several streams separated by ---
 mabed [note] document #2: anchors and aliases can expand exponentially (the billion la
 mabed [note] document #3: merge keys (<<) are a 1.1 extension that some 1.2 parsers dr
-mabed [pass] document #4: tabs are not allowed for indentation, only spaces
-mabed [repair] document #5: the Norway problem: unquoted NO, off and y become booleans u
+The input reader keeps stale values per directory, and a dry run prints missing headers only once.
+The report checks long lines for every input, and the cache groups wide columns in quiet mode.
 ```
 
 ## Tests
